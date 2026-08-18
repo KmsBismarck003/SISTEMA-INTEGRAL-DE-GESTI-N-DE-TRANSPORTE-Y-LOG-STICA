@@ -1,0 +1,122 @@
+/**
+ * QuickAccess.css
+ * ────────────────────────────────────────────────────────────────────────────
+ * Estilos del acceso rápido a cuentas de demostración.
+ * Selectores prefijados con "login__quickaccess".
+ */
+
+.login__quickaccess {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.login__quickaccess-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.login__quickaccess-icon {
+  color: var(--accent);
+}
+
+.login__quickaccess-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.login__quickaccess-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.login__quickaccess-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.login__quickaccess-item:hover:not(:disabled) {
+  background: var(--bg-overlay);
+  border-color: var(--border-base);
+}
+
+.login__quickaccess-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login__quickaccess-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.login__quickaccess-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+.login__quickaccess-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.login__quickaccess-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+/* Etiqueta de acción: aparece apagada y se enciende en hover. */
+.login__quickaccess-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.15s ease, transform 0.2s ease;
+}
+
+.login__quickaccess-item:hover .login__quickaccess-action {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.login__quickaccess-note {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}

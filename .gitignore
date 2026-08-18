@@ -1,0 +1,51 @@
+# Database local data
+database_data/
+data/
+
+# IDE files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Backend (Java/Maven)
+backend/target/
+backend/.metadata/
+backend/bin/
+backend/tmp/
+backend/*.class
+backend/*.log
+
+# Frontend (Node/Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Analytics (Python)
+analytics/venv/
+analytics/.venv/
+analytics/env/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+analytics/models/**/*.pkl
+analytics/models/**/*.joblib
+analytics/models/delay_predictor/delay_metadata.json
+
+# Root secrets
+.env
+.env.local

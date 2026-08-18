@@ -1,0 +1,30 @@
+/**
+ * Wordmark.css
+ * ────────────────────────────────────────────────────────────────────────────
+ * Estilos del logotipo horizontal (isotipo + nombre).
+ * Prefijo "wm" (wordmark) mantiene los selectores aislados del resto de la app.
+ */
+
+.wm {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.wm__name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-family: inherit;
+}
+
+/* Variante "light": pensada para superficies oscuras (panel de marca). */
+.wm--light .wm__name {
+  color: #f3f5fa;
+}
+
+/* Variante "theme": usa los tokens del tema activo (cabecera móvil). */
+.wm--theme .wm__name {
+  color: var(--text-primary);
+}

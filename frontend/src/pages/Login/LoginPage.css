@@ -1,0 +1,78 @@
+/**
+ * LoginPage.css
+ * ────────────────────────────────────────────────────────────────────────────
+ * Estilos del layout general del Login:
+ *   - Estructura de dos columnas (panel de marca + formulario).
+ *   - Tarjeta contenedora del formulario.
+ *   - Cabecera de marca para móvil.
+ *   - Ajuste responsive exclusivo de esta pantalla.
+ */
+
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+/* ── Zona del formulario ──────────────────────────────────────────────────── */
+.login__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 64px);
+}
+
+/* Tarjeta: superficie elevada sobre el fondo de la página. */
+.login__card {
+  width: 100%;
+  max-width: 472px;
+  padding: clamp(30px, 4.5vw, 46px);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  animation: loginPageIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Marca compacta para móvil ────────────────────────────────────────────── */
+.login__mobile-brand {
+  display: none;
+  margin-bottom: 28px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────
+   El panel de marca desaparece y la tarjeta pasa a pantalla completa,
+   mostrando una cabecera de marca compacta arriba. */
+@media (max-width: 899px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login__main {
+    align-items: flex-start;
+    padding: clamp(20px, 6vw, 40px);
+  }
+
+  .login__card {
+    max-width: 440px;
+    box-shadow: none;
+    border-radius: 14px;
+  }
+
+  .login__mobile-brand {
+    display: flex;
+  }
+}
+
+/* Animación de entrada de la tarjeta (nombre aislado de la app). */
+@keyframes loginPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

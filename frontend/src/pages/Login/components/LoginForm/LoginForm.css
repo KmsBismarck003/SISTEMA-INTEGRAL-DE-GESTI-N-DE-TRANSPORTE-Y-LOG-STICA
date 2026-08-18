@@ -1,0 +1,273 @@
+/**
+ * LoginForm.css
+ * ────────────────────────────────────────────────────────────────────────────
+ * Estilos del formulario de acceso. Todos los selectores están prefijados
+ * con "login__" para aislarlos del resto de la aplicación.
+ *
+ * Convenciones:
+ *  - El formulario usa tokens de tema (--bg-*, --text-*, --border-*, --accent)
+ *    por lo que se adapta automáticamente a tema claro/oscuro.
+ *  - Estados de foco y error son explícitos y consistentes entre campos.
+ */
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Encabezado ───────────────────────────────────────────────────────────── */
+.login__form-heading {
+  margin-bottom: 26px;
+}
+
+.login__form-eyebrow {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.login__form-title {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+/* "nuevo" en serif itálica: eco de la tipografía del panel de marca. */
+.login__form-title em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.login__form-subtitle {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── Alerta de error ──────────────────────────────────────────────────────── */
+.login__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  background: var(--danger-subtle);
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: loginFadeIn 0.18s ease both;
+}
+
+.login__alert-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Campos ───────────────────────────────────────────────────────────────── */
+.login__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.login__label {
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+.login__control {
+  position: relative;
+}
+
+.login__control-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.login__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-base);
+  background: var(--bg-overlay);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.login__input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.login__input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.login__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+.login__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Margen derecho reservado para el botón de visibilidad. */
+.login__input--password {
+  padding-right: 44px;
+}
+
+.login__input--error,
+.login__input--error:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-subtle);
+}
+
+.login__control-action {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.login__control-action:hover:not(:disabled) {
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+}
+
+.login__control-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login__field-error {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--danger);
+  animation: loginFadeIn 0.15s ease both;
+}
+
+/* ── Botón de envío ───────────────────────────────────────────────────────── */
+.login__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease,
+    opacity 0.15s ease;
+}
+
+.login__submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.login__submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Flecha del botón: se desplaza sutilmente al pasar el cursor. */
+.login__submit-arrow {
+  transition: transform 0.2s ease;
+}
+
+.login__submit:hover .login__submit-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────────── */
+.login__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+/* ── Ayuda ────────────────────────────────────────────────────────────────── */
+.login__help {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── Animaciones locales (aisladas del nombre global "spin" de la app) ───── */
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loginFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
